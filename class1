@@ -34,8 +34,19 @@ execute command in the history list --->!2(2nd command will execute)
 history -d 7--->delete the 7th command 
 rmdir <directoryname>---> removes the empty directory
 rm -rf <dir>--->removes the non empty directory 
-to find the required line in  which line 
- grep -i "<error> <file> | wc -l                                                                                    
+to find how many times  this error happend in the data 
+ grep -i "<error> <file> | wc -l  
+to know words and characters in the files data
+wc <file>
+gives lines words and characters of file
+if you want only lines/words/characters of a file 
+wc -l<file>---> gives only lines of a file 
+wc -w<file>--->gives only words of a file 
+wc -c<file>--->gives only the characters of a file 
+ Inode is  a memory location for file/directory 
+ head -n 10 <file>---->get 1st 10 lines of data 
+ 
+ 
                                                                                     
 
 
