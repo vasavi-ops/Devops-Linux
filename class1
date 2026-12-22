@@ -1,0 +1,45 @@
+# Devops-Linux
+Server Launch:
+
+aws account -->ssh tools--->connect from local
+pem file ----->gitbash --->through ssh mechansim will connect to server 
+
+----
+linux-->its an open source opeating system(os) (open source--we can use this software for free)
+main key features :
+1.high secure 
+2. multiuser and multitasking operating system 
+3.case sensitive os 
+linux distributions--> Redhat ubuntu fedorea centos Debian 
+Directoty structure :
+
+root directory(/)-->under root directory sub directories there 
+                               
+sub directories --here bin is binary 
+/bin----> all normal user using commands will be here (basic linux ommands)-->ls cp rm mkdir etc.
+/sbin---> system binary commands(super user commands) v   --->highly secure admin realted commands will be here --->reboot mount
+/home---->all users of linux server--->
+/etc---->system and application related config files will be here 
+/opt---->we can install external softwares here ---->
+/tmp--->all temporary files will be here --->all linux users can access these files
+
+commands -->
+  command-->its an instruction given to linux to perform task 
+  program-->collection of instructions
+uname -->gives the operating system  -->linux
+whoami--->ec2-user
+pwd -->print working directory 
+history | grep "uname"
+execute command in the history list --->!2(2nd command will execute)
+history -d 7--->delete the 7th command 
+rmdir <directoryname>---> removes the empty directory
+rm -rf <dir>--->removes the non empty directory 
+to find the required line in  which line 
+ grep -i "<error> <file> | wc -l                                                                                    
+                                                                                    
+
+
+                                                                                    
+
+
+
