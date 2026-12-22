@@ -45,9 +45,59 @@ wc -w<file>--->gives only words of a file
 wc -c<file>--->gives only the characters of a file 
  Inode is  a memory location for file/directory 
  head -n 10 <file>---->get 1st 10 lines of data 
+
+ class4
+ --------
+ file permissions 
+ umask -->for file and directories 
+ umask -->0022
+ base permission --->dir --->0777
+                     file--->0666 
+
+default value for dir ---> 0777
+                           0022
+                           -----
+                           0755
+
+default value for file ---->0666
+                            0022
+                            ----
+                            0644
+                            ----
+
+read --->4
+write--->2
+execute --->1
+
+if you want you can change the dafault value of file/directory by changing the umask value 
+ set new umask value for file --:
+ umask            0222
+ base permission  of dir:
+ 0777
+ 0222
+ ----
+ 0555
+ ----
+ same works for file too 
+
+ change the permissions of a file 
+ ----------------------------------
+ chmod 777 ---> its a full access given to user group and others 
+ only read access --->400
+ only write access -->200
+ only execute access -->100
+
+ difference between chmod700 and chmod u+r 
+ numbers -->override the old values and new values will be working 
+ character ---> checks the old values and add the permissions
+ so use characters in the realtime 
+ change the ownership of a file by changing the user and group 
+ and both at a time --->sudo chown ec2-user1:ec2-user2 <file> 
+ change the user of a file ---> sudo chown root <file>
+ change the group of a file ---> sudo chgrp root <file> 
+To know the difference of files ---> diff <file1> <file2>
+
  
- 
-                                                                                    
 
 
                                                                                     
