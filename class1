@@ -97,7 +97,26 @@ if you want you can change the dafault value of file/directory by changing the u
  change the group of a file ---> sudo chgrp root <file> 
 To know the difference of files ---> diff <file1> <file2>
 
- 
+Links-5
+--------
+create a link for file 
+ln     originalfile   linkedfile ---->hardlink
+ln-s   originalfile   linkedfile ---->softlink
+check data is moved to linkedfile after creation of link 
+
+sort and translate 
+cat <file> | sort | tr [a-z][A-Z]
+ find the empty files in the present location  ---> find . -type -f empty 
+ find the file with name ---> find . -name <file>
+ here . is the present location 
+ search the file in the entire file system ---> find / -name <file>
+ search the file inside the folder ---> find /home/ec2-user/one/ -name <file>
+ files which are modified more than one day /oneday 
+ find . -mtime 1(1day before modified files in the present location)
+ find . -mtime -1 (more than one day modified files)
+ logged in users---> who 
+  w -->load avg 
+
 
 
                                                                                     
