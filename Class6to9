@@ -1,0 +1,27 @@
+who logged in --> who -H (in human readable formate)
+load avg ---> w only load avg --->uptime(load avg for check the system performance)
+set load avg for min ---> cat/proc(processinfo)/cpuinfo 
+look for cpu core numbers 
+to know about the command --> man <command>-->example: man ls 
+to find/know what is command--->whatis pwd 
+set date ---> sudo date -s "20260103"
+time zone of server --> timedatectl 
+to know diskfree -->df --->
+disk utilisation---> du -h <folder> -->see the data in mbs and kbs --->du -hk,du -hm 
+hostname 
+hostname display only ip ---> hostname -i 
+in the server check the services like jenkins or docker is running or no --->systemctl/service 
+to check the sshd service is thre or no in the server ---> systemctl status sshd /service sshd status 
+your logged in times---> last 
+to know the process info :
+ps 
+to see all processess info : ps -ef 
+check the either of the process in the entire processess: ps -ef|grep -iE "31005|3214"
+kill process ---> kill -9 31005 
+top---> every3sec server details updating 
+zip the directory --> zip -r file.zip demo
+unzip <zipfile>
+to see whats in zip file without unzip --->zcat <zipfile>
+search log file in the zip file --->zgrep -i "searchword" <zipfile>
+
+  
