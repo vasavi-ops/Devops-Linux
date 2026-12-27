@@ -24,4 +24,53 @@ unzip <zipfile>
 to see whats in zip file without unzip --->zcat <zipfile>
 search log file in the zip file --->zgrep -i "searchword" <zipfile>
 
+class-7
+--------
+user and group management 
+
+all user info ---> ls -lrth /home/--->sudo cat /etc/passwd
+to see the groups---> sudo cat /etc/group
+to see when the password gets expired---> sudo cat /etc/shadow 
+change the password--->sudo password <username>
+create user ---> sudo user add siri 
+to keep the terminal connect always 
+-----------------------
+vi ~/.ssh/config 
+Host *
+ServerAliveInterval 30
+ServerAliveCountMax 2
+
+with authorized keys any user can connect to server : it will be in .ssh folder 
+create a folder in .ssh  for user 
+sudo mkdir /home/siri/.ssh 
+copy the ec2-user authorized kes into this siris user dir
+sudo cp /home/ec2-user/.ssh/authorized_keys /home/siri/.ssh/
+change the ownership and permissions for siris .ssh folder 
+sudo chown -R siri:siri /home/siri/.ssh 
+sudo chmod 700 /home/siri/.ssh/
+sudo chmod 600 /home/siri/.ssh/authorized_keys/
+swith to siri user and check the keys":
+su - siri
+ls -lrtha /.ssh/authorized_keys
+then login with siri server like how we connected as ec2-user 
+ change the password now for siri:
+ su - siri
+ passwd
+
+ from ec2-user change the siris passwoed  with set days :
+ sudo chage siri 
+ check: suo cat /etc/shadow
+
+ group
+ ----
+ sudo groupadd devops 
+ add user to group 
+ sudo usermod -aG devops siri 
+ check who are there in the group: sudo lid -g devops 
+ check in which all groups user is there --> id siri
+ data nullify : remove the data in a file at a time ---> ><file>
+ 
+
+
+
   
