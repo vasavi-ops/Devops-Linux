@@ -31,7 +31,7 @@ user and group management
 all user info ---> ls -lrth /home/--->sudo cat /etc/passwd
 to see the groups---> sudo cat /etc/group
 to see when the password gets expired---> sudo cat /etc/shadow 
-change the password--->sudo password <username>
+Set the password--->sudo password <username>
 create user ---> sudo user add siri 
 to keep the terminal connect always 
 -----------------------
@@ -69,8 +69,59 @@ then login with siri server like how we connected as ec2-user
  check who are there in the group: sudo lid -g devops 
  check in which all groups user is there --> id siri
  data nullify : remove the data in a file at a time ---> ><file>
- 
 
+ class-8
+ ---------
+ Root
+  |
+  |
+  |no password required 
+  |
+ Normal--------------------Normal
+         password required |
+                           |password required 
+                           |
+                          Root
+ set the password for ec2-user and switch to root user (sudo su - then exit)
+ switch to other user su - siri 
+ install git in siri user (this user doesnot have access in the sudoers file)
+ switch to root user --> sudo su - 
+ sudo vi /etc/sudoers(it wont check syntax error)--->add user there then go to siri user and install git 
+ visudo /etc/(it correct the syntax error ) visudo -->also fine 
+ root access:
+ sudo su (temporary root access)
+ sudo su - (permanantly giving root access to users)
 
+delete the user from cat /etc/passwd--->sudo userdel siri
+delete the user from ls-lrth/home ----> sudo userdel -r siri
+delete group ---> sudo groupdel dev and check in the etc  
+script : disconnect isuue : the script did run in the background even the terminal is disconnected :
+nohup sh file.sh &
+the output will come in nohup.out 
+data-display :
+load the data some percentage ----> more <file>
+display some more data --> space ,some moredata  --> space 
+back-->b
+nextline-->enter (line by line)
+less
+-----
+less <file>
+display another window for the data --> ctrl F 
+back --->ctrlb
+line by line data--->j
+back line by line --->k 
+pass any command to the file as a input ---> wc -l < file 
+uniq ---> remove the consequite duplicates 
+sort file | uniq file ---> remove the duplicates
 
-  
+run and move the script data to another file at a time ---> sh file.sh | tee <another file>
+cal 
+cal 04 2025 
+cal -y --total year 
+cal -3 --pre present future month 
+installation is not happening then update the package manager for redhat machine yum is the package ---> sudo yum upate -y 
+list the cpus --> lscpu
+list the hardware ---> lsw
+memory --> free -h 
+live memory --> watch free -h 
+shutdown the server ---> sudo shutdown now 
