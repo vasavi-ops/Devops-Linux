@@ -138,4 +138,23 @@ get the column data ---> aws '{print $2}' file
 get the 2 column data ---> aws '{print $1,$2}' file 
 add row number --->get the 2 column data ---> aws '{print NR,$1,$2}' file
 display the last filed --->aws '{print NR,$NF}' file
-display the row number from 4 to 15 with column :aws '{print NR,$1,$2}' file
+display the row number from 4 to 15 with column :aws 'NR==4, NR==15 {print NR,$1}' file
+more visible data ----> aws '{print NR,$1,"----->"$2}' file
+condition:
+get the data which is grater than 12500 in the 2nd column form table---------->awk '$2 >= 12500 {print $0 } file
+use cases:
+1.log analysis:
+search the ip in the file --> awk '$1 == "IP" {print $0}' file 
+
+crontabs:
+---------
+list the crontabs for ec2-user:
+crontab -l 
+we have a shell script and each time we cant we be there to run the script so keep that file in cron and allow the user to run our script 
+so create cron.allow  file and keep the ec2-user there :
+sudo vi /etc/cron.allow
+ec2-user 
+create a cron and keep that in crontab -e
+*/1**** /home/ec2-user/<script> >> /home/ec2-user/uptime.log 
+check the status of crond --> systemctl status crond 
+download anything from remote to our server: wget 
