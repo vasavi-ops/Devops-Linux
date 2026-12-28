@@ -124,4 +124,18 @@ list the cpus --> lscpu
 list the hardware ---> lsw
 memory --> free -h 
 live memory --> watch free -h 
+memory in mbs and gbs ---> free -hm, free -hg
+memory for every 5 sec---> free -s 5
 shutdown the server ---> sudo shutdown now 
+
+class-9 
+--------
+awk -- get the details of table 
+cat file 
+awk '{print}' file
+search the string --> awk '/sai/{print}' file --> sai realted data will come 
+get the column data ---> aws '{print $2}' file 
+get the 2 column data ---> aws '{print $1,$2}' file 
+add row number --->get the 2 column data ---> aws '{print NR,$1,$2}' file
+display the last filed --->aws '{print NR,$NF}' file
+display the row number from 4 to 15 with column :aws '{print NR,$1,$2}' file
