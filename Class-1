@@ -152,3 +152,91 @@ chmod u+x file (give execution access to user)
  read --4
  write -2
  execute -1
+
+ 3
+ ----------
+ user management 
+ for root user id is always 0
+ sudo su - 
+ id 
+ output --->uid = 0 
+create user :
+------------
+useradd <username>
+id <username>
+output :1001
+linux start creating the users from 1000 ,below 1000 those are system users.
+linux user info : cat /etc/passwd or getent passwd  
+
+create password 
+-------------
+passwd <username>
+---with username and password user should login : ssh username@IP
+linux disable password authentication so we should enable it.
+we should configure our ssh here :
+/etc/ssh/sshd_config 
+sshd_config is a crucial file we should take backup of it 
+cp /etc/ssh/sshd_config  /tmp/sshd_config_backup
+vim /etc/ssh/sshd_config 
+:/password (make password authentication as yes):wq(save)
+check the changes ---> sshd -t 
+systemctl restart sshd 
+----then login with user :
+group 
+------
+team called devops is there user will be added to the devops group 
+whenever you create user a group also created on same username
+in linux for any user we have 2 groups ;
+primary group 
+secondary group 
+groupadd <groupname>
+add user to the group :
+usermod -g <group-name> <user-name> 
+create 2nd group and add user to secondary group 
+groupadd testers 
+usermod -aG <group-name> <user-name>
+g is for primary group and G is for secondary group 
+check the groups: getent group 
+remove 
+remove the user from testing group --->gpasswd -d <user-name>  <group-name>
+
+delete the user 
+--------------
+once the user is leaving the organisation we should remove him from the group and then delete the user.
+user should share his public key to admin :
+so create public and private keys :
+mkdir <user-name>
+cd username
+ssh-keygen -f <file>
+public and private keys will be generated 
+rename private key to .pem 
+mv <private-key> <private-key.pem>
+go to user home folder and then create .ssh folder 
+cd /home/<user>
+mkdir .ssh 
+chmod 700 .ssh cd .ssh/
+create a file authorizedd_keys : vim authorized_keys
+paste pubkey here 
+chmod 400 authorized_keys 
+change the ownership to sivakumar:
+cd ..
+chown siri:siri -R .ssh 
+ssh -i .pem siri@ip ---try to login 
+delete the user from primary group :devops but you cant so you should change his primary group to his own group (usermod -g siri siri)
+gpaswwd -d <username> <devops>
+then delete : userdel siri 
+delete the group : you can only delete the group when you have no user 
+groupdel <group-name>
+refer this from notes --didnt focus 
+
+process management
+-------------------
+PID ,PPID
+foreground process---> sleep 10 
+background process---> sleep 10 & 
+get the distribution details :
+cat /etc/os-release
+
+
+
+
