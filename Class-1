@@ -1,0 +1,112 @@
+Devops responsibilites :
+Deploy the application as fast as possible with less defects speed and accuracy makes us as devops engineers
+and monitor the application continuously.
+what is devops?
+its a process that can be improved continuously .
+Its a process of continously deploying the application and monitoring.
+what is the process and how can we improved that ?[process of developing an application]
+SDLC
+------
+Requirement gathering
+Define --define the requirements
+Design the requirements ---design them as technical requirements
+Development
+Testing
+Deployment 
+Maintanance
+
+waterfall 
+---------
+2 years of time --->clients as parents 
+developers as students 
+testers as teachers
+one final release as ---> DEV,QA,UAT,PROD
+
+you can divide the project as modules and develop them as sprint based development.
+modules--->user,product,cart,order,payment,shipping
+agile:/sprint:
+---------------2---------------
+ server ---> its an electronic device which has below characteristics.
+ server has computation power : purpose is for hosting an application.
+ OS---->operating system
+ RAM             --|
+ CPU/PROCESSOR     |--------->Hardware 
+ HD                |
+
+user cant directly interact with hardware so we need os for this 
+on top of os we will install applications -->application interact---os interact with --->hardware 
+why we need linux--->
+less cost 
+more performance--->we can use it for years 
+more stability
+free os 
+security --it follows unix principles 
+in linux everything is a text a its not graphics so it will give performance and stability 
+Linus torvald released the free linux os same as unix with c language to open source kernal-->we call linux as kernal
+any os it has some components:
+kernel---> heart of the os 
+shell 
+utilites--->packages
+on top of it we have linux distributions
+Distributions: kernel+shell+utilities
+linux flavoures/distributions:
+---------------------------------
+all these os are open source we can use it and release them as our os 
+ubuntu---->comminity os 
+centos 
+fedora
+rhel------>enterprise os ---> you will get support (bank use this they cant offered the downtime)
+suse
+arch linux
+
+how can we connect to linux server :
+------------------------------------
+Authentication and authorization 
+
+what you know ---> password 
+what you have ---> RSA,Tokens
+what you are ---->finger prints,palm prints ,retina 
+
+public key and private key mechanism:
+ssh-keygen -f <file>
+it will generate 2 files---> public and private keys
+we keep the public key inside the server 
+private key will give to user whoever wants to access the server securly .
+linux servers connect with ssh (secure shell protocol)
+for any protocol we need to give protocol name ,port no ,ip address,username,password/privatekey
+                                 https://(protocol)www.facebook.com(ipaddress):443(port)
+ssh -->22
+HTTP:80
+MYSQL:3306
+DNS:53
+SMTP:53
+Tomcat:8080
+
+server connect : ssh -i <private-key-path> username@ip
+
+private key,
+username------------------->sg(allow all ports from all devices)------>EC2 server(public-key)
+@---->normal user 
+#---->root user 
+
+commands--->
+ uname ---> kernal 
+ man uname-->complete manual of the command 
+ up arrow ---> history 
+ cd --->change directory 
+ touch file--->create file 
+ mkdir dir ---->create a directory 
+cat > file 
+entere the data here and ctrl d for comeout 
+read the file ---> cat file 
+remove the file ---->rm file 
+rmdir --> only removes the empty dir 
+rmdir -r dir --->recursive(inside-remove everythings)delete 
+
+Absoulte path : cd /home/ec2-user/<file>--->full path 
+Relative path : you should already in the same path and then go to the example ---> cd example/
+>--->removes the old contents and add new content
+>>--->append --->old and new content will be there
+copy ---> cp <sourcefile> <destinationfile>--->cp -r <soucefile> <destinationfile>
+history storage---> cat .bash_history
+echo $HISTSIZE (you can keep the history command limit here )
