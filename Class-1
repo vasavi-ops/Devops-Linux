@@ -110,3 +110,45 @@ Relative path : you should already in the same path and then go to the example -
 copy ---> cp <sourcefile> <destinationfile>--->cp -r <soucefile> <destinationfile>
 history storage---> cat .bash_history
 echo $HISTSIZE (you can keep the history command limit here )
+
+2
+-------------------
+mv-->
+grep-->search the word in the file 
+grep <word-to-find> file 
+by default linux is case sensitive and grep -i <word> file (here -i case insensitive)--it will give all realted words 
+cat <file> | grep -i <word-to-find>
+1st 2 lines of file --> head -n 2 <file>
+wget -->download the file from url --> wget url 
+curl-->it will not download file it will print the output in the terminal ---> curl url
+cut 
+---
+cut is used to cut the string based on delimitor 
+echo url | cut -d : -f 2 (here : is the delimitor )
+echo url | cut -d / -f 2 (here / is the delimitor )
+
+awk
+-----
+its used to get the data coloumn wise 
+echo url | awk -F / '{print$1f}' (here / is the delimitor )
+echo url | awk -F : '{print$1f}' (here : is the delimitor )
+
+VIM Editor:
+---------
+permissions in linux 
+-----------------------
+read 
+write 
+execute 
+user/owner---> the one who created the file 
+group--->generally the user belongs which group or any other group
+others--->other than user and group
+
+who can change the permissions of a file --> owner or root user 
+chmod u+x file (give execution access to user)
+ cd .ssh/
+ ls -lrth / authorized-keys
+ public/private keys should have permissions more than 600 
+ read --4
+ write -2
+ execute -1
