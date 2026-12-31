@@ -243,3 +243,93 @@ get the distribution details :
 cat /etc/os-release
 if you try to install git it will install dependencies related to git  
 all these dependencies will be coming from url which is availble in the path :cd /etc/yum.repos.d/--->cat epel.repo 
+
+4
+--------
+Service management:
+Protocols are like dr no and facebook is apartment
+Example address
+Purpose
+HTTP
+http://example.com
+Access websites
+HTTPS
+https://example.com
+Secure website access
+SSH
+ssh://server.com
+Remote server access
+FTP
+ftp://server.com
+File transfer
+SFTP
+sftp://server.com
+Secure file transfer
+SMTP
+smtp://mail.example.com
+Send emails
+
+Imagine you are a web developer:
+
+    You use HTTPS to open your website.
+
+    You use SSH to log in to your hosting server.
+
+    You use FTP/SFTP to upload website files.
+
+    You use SMTP to send emails from your website.
+whenever you start a service it will get the port from 0 to 65535.
+Nginx:
+------
+Its an intermediary between users and backend servers ,forwarding client requests to appropriate application server .
+users(clients,mobile app,web browser)---nginx(webserver/reverse proxy server)---backend servers (jaava/node js)
+What is the difference between a web server and a reverse proxy?
+
+    A web server serves website content to clients.
+
+    A reverse proxy receives client requests and forwards them to one or more backend servers.
+
+Nginx can perform both roles.
+
+yum install nginx -y 
+systemctl start nginx 
+/usr/share/nginx/html--->we can keep js ,html and css files.
+vi hello.html 
+http://ip:hello.html(http port is 80 and nginx by default its a port no 80)
+systemctl start nginx 
+if you restart the system you should enable the service and then check status 
+systemctl enable nginx 
+systemctl status nginx 
+Network Management :
+how to check wether the service started on related port or no --> its by using network management
+netstat---> network statistics
+1>>if you want to trouble shoot the serve we should use this command ---> netstat lntp(list the tcp protocols with port and process)
+netstat -lt(list the tcp (internet protocols))
+netstat -ltn(list the tcp port also )
+netstat -lntp(list the tcp ports with process)
+2>>check the nginx process is running or not ---> ps -ef | grep nginx 
+3>>check the firewall --->
+inboud rules--> ssh -22(its connect to server)
+--------------->http:80
+4>>check the top command 
+for cpu and memory 
+5>>check the RAM usage: free -m 
+6>>check the hard disk memory--> df -hT
+
+3 tier architecture :
+------------------------------
+webserver,app server and db server in the linux server 
+user---> webserver(80/443)--->app server(8080)---->DB(3306)
+          html                java,python
+          css                 .net,go
+          js 
+          webserver is secure before connecting to app server.
+if the traffic gets more then we will launch required nof linux server then we will keep the Load Balancer to handle the traffic.
+LB will check which webserver is free then it will route the request to related webservers.
+How to connect to servers :
+linux to facebook 
+ping ui in the web --> give facebook.com --->take the ip 
+go to linux server : telnet fbip 443(port)
+telnet fbip 22(facebook admin will get the 22 access so you will get the restriction)
+if connection failes check the sg 
+if server restarted then the ip adress keeps change ---> so then you have allocate elastic ip 
