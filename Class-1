@@ -231,12 +231,15 @@ refer this from notes --didnt focus
 
 process management
 -------------------
-PID ,PPID
-foreground process---> sleep 10 
-background process---> sleep 10 & 
+PID(process instance id ),PPID(parent process instance id)
+foreground process---> sleep 10 (with in this 10 sec we cant do anything)---running the process in the foreground 
+background process---> sleep 10 & ---it will run the process in background and create a pid and run it for 10 sec 
+package management:
+------------------------
+ubuntu : apt-get
+centos : yum 
+aws linux 2 : amazon-linux-extra and yum 
 get the distribution details :
 cat /etc/os-release
-
-
-
-
+if you try to install git it will install dependencies related to git  
+all these dependencies will be coming from url which is availble in the path :cd /etc/yum.repos.d/--->cat epel.repo 
