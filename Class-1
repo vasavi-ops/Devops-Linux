@@ -379,4 +379,48 @@ here we have libraries thats required for our operating system.
 7>>/media-->all the cd and dvd will be mounted here 
 8>>/mnt-->mount-->its used the mount the extrernal hard disk or NFS(netwrok file storages like google drive or one drive things will be stored here)
 9>>opt/-->optional-->all 3rd party services or packages will be kept here example:tomcat
-10>>/proc---> all the running process info will be stored here 
+10>>/proc---> all the running process info will be stored here once you stop the system everything will be deleted from this folder .
+cat /proc/meminfo--->all the memory info of servere will be here 
+cat /proc/cpuinof --->all the cpu info of server will be here 
+11>>run
+when os is loading it will need temporary file system once you stop the server then it will be deleted .
+12>>/bin-->binary----all regular commands will be here .
+/sbin-->all the systemadmin commands will be here.
+13>>/tmp--->all the temporary files will be here .
+14>>/usr-->all the users info will be here 
+15>>/var--->variables-->when linux server is running lot of logfiles and messages will be generated all these willbe stored here .
+example: cd /var/log/nginx/
+ls -l
+access.log--->all the logfiles will be here when we download something
+cd /var/log
+ls 
+message-->less message--->all the logs message info will be here.
+inode
+------
+humans remembers names and computers remebers numbers 
+for every file and directiories in the linux will be pointed to one number or pointer 
+file will be go into the inode memory location--->whenever we open the file it will go and fetch the file info from inode memory location.
+ls -lrthi (you will get any file inode number here)
+for chrome we have actual location is there but we create shortcut to be on desktop 
+sym/soft/symbolic link:
+softlink--->actual file 
+ln -s <source-file> <link-file-name>
+ln -s /home/ec2-user/hello hello-soft 
+symlink inode is different and actual file inode is different but for hardlink it s same inode
+hardlink--->copying the file again but uses same inode 
+ln <sourcefile> <linkfile-name>
+ what if we remove source file for soft and hardlink files
+ softlink--->rm -rf <source-file>--->we cant access the linked file 
+ hardlink--->we can access the linked file 
+ unzip/extract the file ---> tar -xf <zip-file>
+ Crontab:
+ we need to monitor the linux server continously for cpu memory and resources utilisations and if its reaching its limits we needs to take action.
+ for this we need to write shell script and schedule it for every 1hr .
+ go to crontab.guru and create a cron for every 1 min and the give this cron in crontab -e
+ ***** echo "hello execute the script $(date)">>/home/ec2-user/executionfile 
+ crontab -e 
+ cd  ls -l 
+ know os --->cat /etc/os-release
+ **how to find source of hardlink file 
+ ls -ltri,
+  find /home/ec2-user -inum <number>
