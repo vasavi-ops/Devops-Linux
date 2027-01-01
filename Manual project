@@ -1,0 +1,5 @@
+3 Tier architecture :
+--------------------
+
+User request --->LB--->Web tier------>App tier ------->DB tier
+ipconfig--->ipv4(privatip)--->default gateway-->modem ip ---> for publicip:in chrome what is my ip 
