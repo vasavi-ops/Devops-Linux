@@ -333,3 +333,50 @@ go to linux server : telnet fbip 443(port)
 telnet fbip 22(facebook admin will get the 22 access so you will get the restriction)
 if connection failes check the sg 
 if server restarted then the ip adress keeps change ---> so then you have allocate elastic ip 
+
+5
+-----------
+putty---Its a ssh client with the help of this we can connect to servers .
+its has its own key ppk--putty private key --with help of this we can connect to servers and putty (installation) gives software also that is puttygen
+--->load pem key into it --->save private key --->saving: devops and .ppk formate 
+configuration:putty:devops-aws-linux-2:apppearance:connection: data :give username :ec2-user:ssh :authentication:creds--select private-key(devops.ppk)--->comeback to session and save.
+ip address keeps changing thats y we are not giving ip 
+---->open the putty give ip and open the terminal like gitbash.
+but in putty we dont have option to open new tab to launch new server thats why we should go for superputty.
+superputty automatically find the putty sessions and give ip and launch the servers .
+winscp
+-------
+download it and import the sessions form putty --->give ip and login --->we can easily transfer the files between windows to linux (local to server)
+launch nginx and it will refer the files from index.html 
+index.html---> its a default home page we have see the main website page --->ip/
+vi hello.html---> its and custom website pae --->we can launch the additional pages using this ---?ip/hello
+
+copy the website form windows to linux :
+go to /usr/share/nginx/html
+and remove the index.html or give full access to it ---> chmod 777 -r html/ systemctl restart nginx--->launch the ip in url and then you will get static website .
+create a route53 and create a record give ip (public)-->ttl:1-->open the cloudcamponline in the url and see
+
+search the file 
+----------------
+sudo su - 
+find / -name "hello"
+find the file in the linux file system  the file name is hello
+directoy structure:
+cd /-->root directory(its a linux starting point)
+1.boot---> when os started linux search for the boot directory to start the server 
+cd/boot/grub2/grub.cfg
+in grub.cfg here where the linux server will be start 
+2>> cd /root/
+its the home folder of super admin user --->sudo su -
+3>>dev--it about devices -->harddisks,keyboards,speakers etc.
+4>>>cd /etc/--->extra configuration (ex:nginx needs the configuation it will be available in /etc and see the nginx folder will be there
+--->cd /etc/nginx,ls-l-->where you can see the all the nginx realted configuration files
+configuaration related to packages and services.(all the packages and services related folders will be there in /etc)
+5>>/home--->where all the users folder exists c:\Users
+6>>lib or lib64:
+all the libraries i'e dependencies of packages and commands 
+here we have libraries thats required for our operating system.
+7>>/media-->all the cd and dvd will be mounted here 
+8>>/mnt-->mount-->its used the mount the extrernal hard disk or NFS(netwrok file storages like google drive or one drive things will be stored here)
+9>>opt/-->optional-->all 3rd party services or packages will be kept here example:tomcat
+10>>/proc---> all the running process info will be stored here 
