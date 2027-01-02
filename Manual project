@@ -3,3 +3,47 @@
 
 User request --->LB--->Web tier------>App tier ------->DB tier
 ipconfig--->ipv4(privatip)--->default gateway-->modem ip ---> for publicip:in chrome what is my ip 
+why every system has 2 ip adresses :
+Till 1995 we had only public ip after that we changes to NAT(netowrk address translation)
+private ip will be allocated by modem for every device 
+before 1995
+-----------
+ISP is giving ipv4 address(publicip) directly to laptops /servers so ipv4 is going to be exhaust so they created a concept called NAT :Network Address Transalation.
+so they were giving public ip to modem. and modem gives private ip addresses to devices.
+if devices want to communicate one another we need private ip so the communication is happens in good speed :latency and security 
+if we use public ip the request will go from laptop to modem and modem to isp :
+if we hit the fb.com--->it will hit the isp and isp should give the ip address of domain . if the fb server is not with in the our home network it should go to peering point 
+A domain is the name of a website that people use to visit it.
+Examples:
+google.com
+submerinecables --->peering exchange point--->telecome providerse(jio,airtel etc)--->modem-->system -->website :fb url  
+ All microservices will communicate with each other with private ip and api calls 
+ each and every component/server User ,cart is connected with firewall 
+
+ port 80 and 22 allowed :
+ 0.0.0.0/0--->everybody on the internet--->HTTP:custom
+ ssh-->give you ip(public)/32-->custom
+ all traffic-->anybody in the internet can open this
+  study the theory -->
+  what is public/private ip 
+  what is monolithic and microservice
+  what is microservices advantages 
+  how internet works 
+  how firewall works 
+  7
+  ---------
+  AWS resources are mostly region based few services are global 
+  DR and HA  are the major advantages of cloud 
+  AWS--->Regions--->AZ(us-east-1a)(its for disaster recovery purpose)-->its a datacenter 
+  if something wrong happens we can move resources to another AZ and with in same region moving to another AZ is easy and moving 
+  the resources to another region will take few hours 
+  for HA-->we should create resources atleast in 2 AZ
+  sometime aws itself do some mistakes that time entire AZ go down 
+  AMI
+  we frequently need nginx servers to install applications.
+  OS+install package +configure service/package --->this is nginx installation in the server and laumnching 
+  instead of doing this multiple things we can create image out of server.
+  when server is running stop it and create AMI image-->nginx-image (this image has os by default so we can use this)
+  many vendores often shift their softwares as images 
+  Devops-Practice: username: centos and password : DevOps321
+  /etc--->means extra configuration 
